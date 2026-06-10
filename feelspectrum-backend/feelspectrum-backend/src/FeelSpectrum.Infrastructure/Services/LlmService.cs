@@ -43,9 +43,9 @@ public class LlmService : ILlmService
         Guid sessionId, string userText, string systemContext)
     {
         // systemContext contains serialized history as JSON
-        var history = JsonSerializer.Deserialize<List<LlmMessage>>(systemContext)
+        var history = JsonSerializer.Deserialize<List<LlmMessage>>(systemContext,
+                          new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
                       ?? new List<LlmMessage>();
-        history.Add(new LlmMessage("user", userText));
 
         var system = BuildContinuePrompt();
         return await CallLlmAsync(system, history.ToArray());
@@ -184,12 +184,12 @@ public class LlmService : ILlmService
 
     // ─── Prompt builders ─────────────────────────────────────────────────────
 
-    private static string BuildSystemPrompt(string bodyInfo, string context) => $"""
+    private static string BuildSystemPrompt(string bodyInfo, string context) => $$"""
         Ты — эмпатичный навигатор чувств «Спектр». Твоя задача — помочь пользователю исследовать свои эмоции.
 
         Данные о пользователе:
-        - Телесные ощущения: {bodyInfo}
-        - Контекст: {context}
+        - Телесные ощущения: {{bodyInfo}}
+        - Контекст: {{context}}
 
         Правила:
         1. Веди 3–5 реплик диалога, постепенно углубляясь в эмоции
@@ -201,12 +201,12 @@ public class LlmService : ILlmService
         КРИТИЧЕСКИ ВАЖНО: отвечай ТОЛЬКО валидным JSON без markdown.
 
         Формат пока диалог идёт:
-        {{"message":"...","options":["...","..."],"isFinished":false,"confidence":0.4,"spectrum":null,"summary":null}}
+        {"message":"...","options":["...","..."],"isFinished":false,"confidence":0.4,"spectrum":null,"summary":null}
 
         Формат когда завершаешь (isFinished: true):
-        {{"message":"...","options":[],"isFinished":true,"confidence":1.0,
-          "spectrum":[{{"emotion":"Печаль","percentage":45,"color":"#4a90d9"}},{{"emotion":"Тревога","percentage":35,"color":"#9b59b6"}},{{"emotion":"Надежда","percentage":20,"color":"#4ac9a0"}}],
-          "summary":"Краткое резюме в 1–2 предложения."}}
+        {"message":"...","options":[],"isFinished":true,"confidence":1.0,
+          "spectrum":[{"emotion":"Печаль","percentage":45,"color":"#4a90d9"},{"emotion":"Тревога","percentage":35,"color":"#9b59b6"},{"emotion":"Надежда","percentage":20,"color":"#4ac9a0"}],
+          "summary":"Краткое резюме в 1–2 предложения."}
 
         Цвета эмоций: Печаль=#4a90d9, Тревога=#9b59b6, Злость=#d9624a, Радость=#f5c842, Спокойствие=#4ac9a0, Стыд=#e07a9b, Обида=#d9a44a, Вина=#a0c060, Усталость=#8888aa, Одиночество=#6688cc
         """;
@@ -218,8 +218,8 @@ public class LlmService : ILlmService
         Формат: {"message":"...","options":[...],"isFinished":false,"confidence":0.5,"spectrum":null,"summary":null}
         """;
 
-    private static string BuildFinishPrompt(string bodyInfo, string context) => $"""
-        Ты — навигатор чувств. Данные: тело={bodyInfo}, контекст={context}.
+    private static string BuildFinishPrompt(string bodyInfo, string context) => $$"""
+        Ты — навигатор чувств. Данные: тело={{bodyInfo}}, контекст={{context}}.
         Подведи итог диалога. Отвечай ТОЛЬКО JSON с isFinished=true, spectrum и summary.
         """;
 

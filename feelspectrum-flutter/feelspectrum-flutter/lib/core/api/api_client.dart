@@ -3,9 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../models/models.dart';
 
 class ApiClient {
-  static const String _baseUrl = 'http://localhost:5000/api';
-  // For physical device: replace with your machine's IP
-  // For production: replace with your VPS URL
+  static const String _baseUrl = 'http://95.84.137.57:59684/api';
 
   late final Dio _dio;
   final FlutterSecureStorage _storage = const FlutterSecureStorage();
@@ -14,7 +12,7 @@ class ApiClient {
     _dio = Dio(BaseOptions(
       baseUrl: _baseUrl,
       connectTimeout: const Duration(seconds: 15),
-      receiveTimeout: const Duration(seconds: 60),
+      receiveTimeout: const Duration(minutes: 5),
       headers: {'Content-Type': 'application/json'},
     ));
 

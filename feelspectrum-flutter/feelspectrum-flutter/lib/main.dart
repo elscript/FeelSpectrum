@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'core/api/api_client.dart';
 import 'core/theme/app_theme.dart';
+import 'features/auth/bloc/auth_bloc.dart';
 import 'features/session/bloc/session_bloc.dart';
 import 'app_router.dart';
 
@@ -28,6 +29,7 @@ class FeelSpectrumApp extends StatelessWidget {
       ],
       child: MultiBlocProvider(
         providers: [
+          BlocProvider(create: (_) => AuthBloc(apiClient)..add(AuthCheckRequested())),
           BlocProvider(create: (_) => SessionBloc(apiClient)),
         ],
         child: MaterialApp(

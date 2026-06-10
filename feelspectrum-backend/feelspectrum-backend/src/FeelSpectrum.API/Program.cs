@@ -11,6 +11,7 @@ using Microsoft.OpenApi.Models;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.UseUrls("http://0.0.0.0:59684");
 
 // ─── Serilog ─────────────────────────────────────────────────────────────────
 Log.Logger = new LoggerConfiguration()
@@ -28,6 +29,8 @@ builder.Services.AddIdentity<AppUser, IdentityRole>(opt =>
     {
         opt.Password.RequireDigit = false;
         opt.Password.RequireNonAlphanumeric = false;
+        opt.Password.RequireUppercase = false;
+        opt.Password.RequireLowercase = false;
         opt.Password.RequiredLength = 6;
     })
     .AddEntityFrameworkStores<AppDbContext>()
@@ -58,7 +61,7 @@ builder.Services.AddAuthentication(opt =>
 // ─── HTTP Client for LLM ─────────────────────────────────────────────────────
 builder.Services.AddHttpClient<ILlmService, LlmService>(client =>
 {
-    client.Timeout = TimeSpan.FromSeconds(60);
+    client.Timeout = TimeSpan.FromMinutes(5);
 });
 
 // ─── Services ────────────────────────────────────────────────────────────────
