@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"C:\\\\Projects\\\\FeelSpectrum\" -Force)",
+      "Bash(Select-Object Name, Mode)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Projects\\\\FeelSpectrum\\\\feelspectrum-backend\\\\feelspectrum-backend\" -Recurse -File | Select-Object -ExpandProperty FullName | ForEach-Object {$_ -replace [regex]::Escape\\(\"C:\\\\Projects\\\\FeelSpectrum\\\\feelspectrum-backend\\\\feelspectrum-backend\"\\), \"\"} | Sort-Object)",
+      "Bash(gh auth *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)"
+    ]
+  }
+}

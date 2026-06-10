@@ -1,0 +1,22 @@
+version: '3.9'
+
+services:
+  api:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - db_data:/app/data
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__Default=Data Source=/app/data/feelspectrum.db
+      - Jwt__Secret=${JWT_SECRET}
+      - Jwt__Issuer=feelspectrum-api
+      - Jwt__Audience=feelspectrum-app
+      - Llm__BaseUrl=${LLM_BASE_URL:-https://api.anthropic.com}
+      - Llm__ApiKey=${LLM_API_KEY}
+      - Llm__Model=${LLM_MODEL:-claude-sonnet-4-20250514}
+    restart: unless-stopped
+
+volumes:
+  db_data:
