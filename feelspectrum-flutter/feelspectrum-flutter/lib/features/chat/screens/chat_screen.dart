@@ -68,9 +68,47 @@ class _ChatScreenState extends State<ChatScreen> {
                     final msgIndex = state.isLoading ? i - 1 : i;
                     final msg = state.chatMessages[
                         state.chatMessages.length - 1 - msgIndex];
-                    return _MessageBubble(
-                      isBot: msg.isBot,
-                      text: msg.text,
+                    // Show "Показать спектр" only after the latest bot message
+                    final isLatestBotMsg = msg.isBot && msgIndex == 0;
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _MessageBubble(isBot: msg.isBot, text: msg.text),
+                        if (isLatestBotMsg && !state.isLoading)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: GestureDetector(
+                              onTap: () => context
+                                  .read<SessionBloc>()
+                                  .add(SessionFinishForced()),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 12, vertical: 6),
+                                decoration: BoxDecoration(
+                                  color: AppTheme.accent.withOpacity(0.12),
+                                  border: Border.all(
+                                      color: AppTheme.accent.withOpacity(0.4),
+                                      width: 0.5),
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: const [
+                                    Icon(Icons.auto_awesome_rounded,
+                                        size: 13, color: AppTheme.accent),
+                                    SizedBox(width: 5),
+                                    Text(
+                                      'Показать спектр',
+                                      style: TextStyle(
+                                          fontSize: 12,
+                                          color: AppTheme.accent),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
                     );
                   },
                 ),
