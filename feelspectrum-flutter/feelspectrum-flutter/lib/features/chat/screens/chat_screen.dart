@@ -21,23 +21,10 @@ class _ChatScreenState extends State<ChatScreen> {
     super.dispose();
   }
 
-  void _scrollToBottom() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollController.hasClients) {
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeOut,
-        );
-      }
-    });
-  }
-
   void _send(BuildContext context, String text) {
     if (text.trim().isEmpty) return;
     _inputController.clear();
     context.read<SessionBloc>().add(SessionMessageSent(text.trim()));
-    _scrollToBottom();
   }
 
   @override
@@ -58,9 +45,7 @@ class _ChatScreenState extends State<ChatScreen> {
         ],
       ),
       body: BlocConsumer<SessionBloc, SessionState>(
-        listener: (context, state) {
-          if (state.chatMessages.isNotEmpty) _scrollToBottom();
-        },
+        listener: (context, state) {},
         builder: (context, state) {
           return Column(
             children: [
@@ -71,15 +56,18 @@ class _ChatScreenState extends State<ChatScreen> {
               Expanded(
                 child: ListView.builder(
                   controller: _scrollController,
+                  reverse: true,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   itemCount: state.chatMessages.length +
                       (state.isLoading ? 1 : 0),
                   itemBuilder: (context, i) {
-                    if (i == state.chatMessages.length && state.isLoading) {
+                    if (state.isLoading && i == 0) {
                       return _TypingIndicator();
                     }
-                    final msg = state.chatMessages[i];
+                    final msgIndex = state.isLoading ? i - 1 : i;
+                    final msg = state.chatMessages[
+                        state.chatMessages.length - 1 - msgIndex];
                     return _MessageBubble(
                       isBot: msg.isBot,
                       text: msg.text,
