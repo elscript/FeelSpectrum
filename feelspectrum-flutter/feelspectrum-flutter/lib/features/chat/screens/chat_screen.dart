@@ -364,8 +364,9 @@ class _InputBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.of(context).padding.bottom;
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+      padding: EdgeInsets.fromLTRB(16, 8, 16, 12 + bottomPadding),
       decoration: const BoxDecoration(
         border: Border(top: BorderSide(color: AppTheme.border, width: 0.5)),
       ),
