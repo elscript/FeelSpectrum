@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../bloc/diary_bloc.dart';
 import '../../../core/models/models.dart';
 import '../../../core/theme/app_theme.dart';
+import 'diary_detail_screen.dart';
 
 class DiaryScreen extends StatelessWidget {
   const DiaryScreen({super.key});
@@ -99,7 +100,12 @@ class _SessionCard extends StatelessWidget {
     final date = DateFormat('d MMMM, HH:mm', 'ru').format(session.createdAt);
 
     return GestureDetector(
-      onTap: () {/* Navigate to result detail */},
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => DiaryDetailScreen(session: session),
+        ),
+      ),
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),

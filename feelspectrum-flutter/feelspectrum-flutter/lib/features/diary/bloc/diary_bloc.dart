@@ -35,7 +35,7 @@ class DiaryState extends Equatable {
 class DiaryBloc extends Bloc<DiaryEvent, DiaryState> {
   final ApiClient _api;
 
-  DiaryBloc(this._api) : super(const DiaryState()) {
+  DiaryBloc(this._api) : super(const DiaryState(isLoading: true)) {
     on<DiaryLoaded>(_onLoad);
   }
 
