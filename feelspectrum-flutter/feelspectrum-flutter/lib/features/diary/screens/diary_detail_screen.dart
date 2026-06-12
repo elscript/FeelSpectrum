@@ -45,7 +45,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen>
   @override
   Widget build(BuildContext context) {
     final s = widget.session;
-    final date = DateFormat('d MMMM yyyy, HH:mm', 'ru').format(s.createdAt);
+    final date = DateFormat('d MMMM yyyy, HH:mm', 'ru').format(s.createdAt.toLocal());
 
     return Scaffold(
       appBar: AppBar(

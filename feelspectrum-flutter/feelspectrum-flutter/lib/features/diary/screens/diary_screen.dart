@@ -97,7 +97,7 @@ class _SessionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final date = DateFormat('d MMMM, HH:mm', 'ru').format(session.createdAt);
+    final date = DateFormat('d MMMM, HH:mm', 'ru').format(session.createdAt.toLocal());
 
     return GestureDetector(
       onTap: () => Navigator.push(
