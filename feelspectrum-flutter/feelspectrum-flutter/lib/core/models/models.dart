@@ -96,7 +96,7 @@ class FinishSessionResponse {
         messages: (j['messages'] as List? ?? [])
             .map((e) => MessageDto.fromJson(e))
             .toList(),
-        timestamp: DateTime.parse(j['timestamp']),
+        timestamp: DateTime.parse(j['timestamp']).toUtc(),
       );
 }
 
@@ -135,7 +135,7 @@ class MessageDto {
         role: j['role'] ?? 'Bot',
         content: j['content'] ?? '',
         options: List<String>.from(j['options'] ?? []),
-        createdAt: DateTime.parse(j['createdAt']),
+        createdAt: DateTime.parse(j['createdAt']).toUtc(),
       );
 }
 
@@ -161,6 +161,6 @@ class SessionListItem {
         spectrum: (j['spectrum'] as List? ?? [])
             .map((e) => EmotionDto.fromJson(e))
             .toList(),
-        createdAt: DateTime.parse(j['createdAt']),
+        createdAt: DateTime.parse(j['createdAt']).toUtc(),
       );
 }
